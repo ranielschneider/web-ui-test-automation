@@ -12,14 +12,14 @@ public class LoginPage {
 
     public LoginPage informarOUsuario(String usuario){
         this.navegador.findElement(By.cssSelector("label[for='usuario']")).click();
-        this.navegador.findElement(By.id("usuario")).sendKeys("usuario");
+        this.navegador.findElement(By.id("usuario")).sendKeys(usuario);
 
         return this;
     }
 
     public LoginPage informarSenha(String senha){
         this.navegador.findElement(By.cssSelector("label[for='senha']")).click();
-        this.navegador.findElement(By.id("senha")).sendKeys("senha");
+        this.navegador.findElement(By.id("senha")).sendKeys(senha);
 
         return this;
     }
