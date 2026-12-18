@@ -44,16 +44,10 @@ public class ProdutosTest {
                 .informarOUsuario("admin")
                 .informarSenha("admin")
                 .submeterFormularioDeLogin()
-                .acessarFormularioDeAdicaoNovoProduto();
-
-
-        // Ir para a tela de registro de produto
-
-
-        // Preencher os dados do produto com valor igual a zero
-        navegador.findElement(By.id("produtonome")).sendKeys("MacBook Pro");
-        navegador.findElement(By.id("produtovalor")).sendKeys("000");
-        navegador.findElement(By.id("produtocores")).sendKeys("Preto, Azul, Amarelo");
+                .acessarFormularioDeAdicaoNovoProduto()
+                .informarNomeDoProduto("Macbook Pro")
+                .informarValorDoProduto("000")
+                .informarCoresDosProduto("Preto, Branco");
 
         // Submeter o formulário
         navegador.findElement(By.id("btn-salvar")).click();
