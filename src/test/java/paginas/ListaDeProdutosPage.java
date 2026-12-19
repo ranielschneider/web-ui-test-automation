@@ -17,15 +17,20 @@ public class ListaDeProdutosPage {
 
     public FormularioDeAdicaoDeProdutoPage acessarFormularioDeAdicaoNovoProduto() {
 
-        WebDriverWait espera = new WebDriverWait(
-                navegador, Duration.ofSeconds(10)
-        );
+        WebDriverWait espera = new WebDriverWait(navegador, Duration.ofSeconds(10));
 
-        espera.until(ExpectedConditions.elementToBeClickable(
-                By.cssSelector("a[href*='/produto/novo']")
-        )).click();
+        espera.until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href*='/produto/novo']"))).click();
 
         return new FormularioDeAdicaoDeProdutoPage(navegador);
+    }
+
+    public String capturarMenagemApresentada(){
+
+        WebDriverWait espera = new WebDriverWait(navegador, Duration.ofSeconds(10));
+
+        espera.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".toast.rounded")));
+
+        return navegador.findElement(By.cssSelector(".toast.rounded")).getText();
     }
 }
 

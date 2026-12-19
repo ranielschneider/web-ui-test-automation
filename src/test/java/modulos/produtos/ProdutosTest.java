@@ -40,23 +40,25 @@ public class ProdutosTest {
     @DisplayName("Não é permitido registrar um produto com valor igual a zero")
     public void testNaoEPermitidoRegistrarProdutoComValorIgualAZero() {
 
-        new LoginPage(navegador)
+        String mensagemToast = new LoginPage(navegador)
                 .informarOUsuario("admin")
                 .informarSenha("admin")
                 .submeterFormularioDeLogin()
                 .acessarFormularioDeAdicaoNovoProduto()
                 .informarNomeDoProduto("Macbook Pro")
                 .informarValorDoProduto("000")
-                .informarCoresDosProduto("Preto, Branco");
+                .informarCoresDosProduto("Preto, Branco")
+                .submeterFormularioDeAdicaoComErro()
+                .capturarMenagemApresentada();
 
-        // Submeter o formulário
-        navegador.findElement(By.id("btn-salvar")).click();
+
+
 
         // Aguardar a mensagem de erro aparecer
         espera.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".toast.rounded")));
 
         // Recolher o texto da mensagem
-        String mensagemToast = navegador.findElement(By.cssSelector(".toast.rounded")).getText();
+
 
         // Validar a mensagem de erro
         Assertions.assertEquals("O valor do produto deve estar entre R$ 0,01 e R$ 7.000,00", mensagemToast);

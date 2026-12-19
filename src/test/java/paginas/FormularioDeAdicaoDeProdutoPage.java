@@ -27,4 +27,12 @@ public class FormularioDeAdicaoDeProdutoPage {
 
         return this;
     }
+
+    public ListaDeProdutosPage submeterFormularioDeAdicaoComErro(){
+        navegador.findElement(By.id("btn-salvar")).click();
+
+        return new ListaDeProdutosPage(navegador);
+    }
+
+
 }
