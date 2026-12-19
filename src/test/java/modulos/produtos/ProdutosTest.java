@@ -7,6 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 
 import paginas.LoginPage;
 
@@ -17,7 +18,13 @@ public class ProdutosTest {
 
     @BeforeEach
     public void beforeEach() {
-        navegador = new FirefoxDriver();
+        FirefoxOptions opcoes = new FirefoxOptions();
+
+        if (System.getenv("CI") != null) {
+            opcoes.addArguments("-headless");
+        }
+
+        navegador = new FirefoxDriver(opcoes);
         navegador.manage().window().maximize();
         navegador.get("http://165.227.93.41/lojinha-web/v2/");
     }
