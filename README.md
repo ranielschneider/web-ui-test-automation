@@ -1,41 +1,73 @@
 # Web UI Test Automation
 
-A web UI test automation project developed with **Java, Selenium WebDriver, JUnit 5, and Maven**.
+Automated functional tests for the product registration flow of the Lojinha Web application.
 
-The project focuses on validating web application functionalities through automated functional tests, including product registration and input validation.
+This project was built as a hands-on QA automation portfolio project using Java, Selenium WebDriver, JUnit 5, Maven, and the Page Object Model (POM).
 
-## Technologies
+## Test coverage
+
+The current automated scenarios validate the product price boundaries:
+
+- **Zero value:** verifies that a product cannot be registered with a price of 0.
+- **Value above the maximum:** verifies that a product cannot be registered with a price greater than R$ 7,000.
+
+Both scenarios submit the product form and assert the validation message displayed by the application.
+
+## Tech stack
 
 - Java 17
-- Selenium WebDriver
+- Selenium WebDriver 4
 - JUnit 5
 - Maven
-- Firefox
+- Mozilla Firefox
 
-## Project Structure
+## Project structure
 
 ```text
 src
 └── test
     └── java
-        └── modulos
-            └── produtos
-                └── ProdutosTest.java
+        ├── modulos
+        │   └── produtos
+        │       └── ProdutosTest.java
+        └── paginas
+            ├── LoginPage.java
+            ├── ListaDeProdutosPage.java
+            └── FormularioDeAdicaoDeProdutoPage.java
 ```
 
-## Running the Tests
+The test class contains the test scenarios and assertions. Page classes encapsulate browser interactions and page-specific behavior, keeping the test flow readable and maintainable.
 
-Make sure Java 17, Maven, and Mozilla Firefox are installed.
+## Prerequisites
 
-Run the tests using:
+Before running the tests, make sure you have:
+
+- Java 17 or later
+- Maven
+- Mozilla Firefox
+
+## Run the tests
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ranielschneider/web-ui-test-automation.git
+cd web-ui-test-automation
+```
+
+Run the automated tests:
 
 ```bash
 mvn test
 ```
 
-## Project Status
+Selenium WebDriver is used to control Firefox during test execution.
 
-This project is under development. New test scenarios and improvements to the automation structure will be added progressively.
+## Project scope
+
+This repository demonstrates UI test automation, negative test scenarios, explicit waits, JUnit assertions, and the Page Object Model design pattern.
+
+The project is a personal learning and portfolio project. Its test coverage may be expanded with additional product registration and validation scenarios.
 
 ---
 
