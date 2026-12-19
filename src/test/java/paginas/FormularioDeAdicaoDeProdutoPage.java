@@ -22,7 +22,7 @@ public class FormularioDeAdicaoDeProdutoPage {
         return this;
     }
 
-    public FormularioDeAdicaoDeProdutoPage informarCoresDosProduto(String produtoCores){
+    public FormularioDeAdicaoDeProdutoPage informarCoresDoProduto(String produtoCores){
         navegador.findElement(By.id("produtocores")).sendKeys(produtoCores);
 
         return this;
