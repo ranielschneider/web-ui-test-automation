@@ -19,18 +19,21 @@ public class ListaDeProdutosPage {
 
         WebDriverWait espera = new WebDriverWait(navegador, Duration.ofSeconds(10));
 
-        espera.until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href*='/produto/novo']"))).click();
+        espera.until(ExpectedConditions.elementToBeClickable(
+                By.cssSelector("a[href*='/produto/novo']")
+        )).click();
 
         return new FormularioDeAdicaoDeProdutoPage(navegador);
     }
 
-    public String capturarMenagemApresentada(){
+    public String capturarMensagemApresentada() {
 
         WebDriverWait espera = new WebDriverWait(navegador, Duration.ofSeconds(10));
 
-        espera.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".toast.rounded")));
+        espera.until(ExpectedConditions.visibilityOfElementLocated(
+                By.cssSelector(".toast.rounded")
+        ));
 
         return navegador.findElement(By.cssSelector(".toast.rounded")).getText();
     }
 }
-
