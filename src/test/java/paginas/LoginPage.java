@@ -7,6 +7,7 @@ public class LoginPage {
     private WebDriver navegador;
 
     public LoginPage(WebDriver navegador){
+
         this.navegador = navegador;
     }
 

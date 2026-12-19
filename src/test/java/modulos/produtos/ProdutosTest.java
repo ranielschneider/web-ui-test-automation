@@ -14,7 +14,6 @@ import paginas.LoginPage;
 public class ProdutosTest {
 
     private WebDriver navegador;
-    private WebDriverWait espera;
 
 
     @BeforeEach
@@ -30,9 +29,6 @@ public class ProdutosTest {
         navegador.get("http://165.227.93.41/lojinha-web/v2/");
 
         System.out.println(navegador.getTitle());
-
-        // Criar espera explícita
-        this.espera = new WebDriverWait(navegador, Duration.ofSeconds(10));
 
     }
 
@@ -51,19 +47,31 @@ public class ProdutosTest {
                 .submeterFormularioDeAdicaoComErro()
                 .capturarMenagemApresentada();
 
-
-
-
-        // Aguardar a mensagem de erro aparecer
-        espera.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".toast.rounded")));
-
-        // Recolher o texto da mensagem
-
-
         // Validar a mensagem de erro
         Assertions.assertEquals("O valor do produto deve estar entre R$ 0,01 e R$ 7.000,00", mensagemToast);
 
     }
+
+    @Test
+    @DisplayName("Não é permitido registrar um produto com valor maior que 7.000")
+    public void testNaoEPermitidoRegistrarProdutoComValorMaiorQueSeteMil(){
+
+        String mensagemToast = new LoginPage(navegador)
+                .informarOUsuario("admin")
+                .informarSenha("admin")
+                .submeterFormularioDeLogin()
+                .acessarFormularioDeAdicaoNovoProduto()
+                .informarNomeDoProduto("Macbook Pro")
+                .informarValorDoProduto("7.001,00")
+                .informarCoresDosProduto("Preto, Branco")
+                .submeterFormularioDeAdicaoComErro()
+                .capturarMenagemApresentada();
+
+        Assertions.assertEquals("O valor do produto deve estar entre R$ 0,01 e R$ 7.000,00", mensagemToast);
+
+
+    }
+
     @AfterEach
     public void afterEach (){
         navegador.quit();
