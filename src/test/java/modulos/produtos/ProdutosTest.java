@@ -89,10 +89,10 @@ public class ProdutosTest {
     }
 
     @Test
-    @DisplayName("Adionar produtos com valor de 7.000,00")
+    @DisplayName("Adicionar produtos com valor de 7.000,00")
     public void testAdicionarProdutoValorLimite(){
         String mensagemToast = new LoginPage(navegador)
-                .informarOUsuario("Admin")
+                .informarOUsuario("admin")
                 .informarSenha("admin")
                 .submeterFormularioDeLogin()
                 .acessarFormularioDeAdicaoNovoProduto()
