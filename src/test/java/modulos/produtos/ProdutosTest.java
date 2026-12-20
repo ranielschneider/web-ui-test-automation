@@ -75,7 +75,7 @@ public class ProdutosTest {
     @DisplayName("Adicionar produtos que estejam no limite de 0,01")
     public void testAdicionarProdutosComValorValido(){
         String mensagemToast = new LoginPage(navegador)
-                .informarOUsuario("Admin")
+                .informarOUsuario("admin")
                 .informarSenha("admin")
                 .submeterFormularioDeLogin()
                 .acessarFormularioDeAdicaoNovoProduto()
