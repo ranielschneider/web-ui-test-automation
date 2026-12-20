@@ -72,7 +72,7 @@ public class ProdutosTest {
     }
 
     @Test
-    @DisplayName("Adicionar produtos entre 0,01 a 7.000,00")
+    @DisplayName("Adicionar produtos que estejam no limite de 0,01")
     public void testAdicionarProdutosComValorValido(){
         String mensagemToast = new LoginPage(navegador)
                 .informarOUsuario("Admin")
@@ -80,8 +80,25 @@ public class ProdutosTest {
                 .submeterFormularioDeLogin()
                 .acessarFormularioDeAdicaoNovoProduto()
                 .informarNomeDoProduto("Macbook Pro")
-                .informarValorDoProduto("600000")
+                .informarValorDoProduto("001")
                 .informarCoresDoProduto("Preto, Branco")
+                .submeterFormularioDeAdicaoComSucesso()
+                .capturarMensagemApresentada();
+
+        Assertions.assertEquals("Produto adicionado com sucesso", mensagemToast);
+    }
+
+    @Test
+    @DisplayName("Adionar produtos com valor de 7.000,00")
+    public void testAdicionarProdutoValorLimite(){
+        String mensagemToast = new LoginPage(navegador)
+                .informarOUsuario("Admin")
+                .informarSenha("admin")
+                .submeterFormularioDeLogin()
+                .acessarFormularioDeAdicaoNovoProduto()
+                .informarNomeDoProduto("Macbook Pro")
+                .informarValorDoProduto("700000")
+                .informarCoresDoProduto("Preto, Azul")
                 .submeterFormularioDeAdicaoComSucesso()
                 .capturarMensagemApresentada();
 
