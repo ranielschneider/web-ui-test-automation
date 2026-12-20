@@ -71,6 +71,24 @@ public class ProdutosTest {
         );
     }
 
+    @Test
+    @DisplayName("Adicionar produtos entre 0,01 a 7.000,00")
+    public void testAdicionarProdutosComValorValido(){
+        String mensagemToast = new LoginPage(navegador)
+                .informarOUsuario("Admin")
+                .informarSenha("admin")
+                .submeterFormularioDeLogin()
+                .acessarFormularioDeAdicaoNovoProduto()
+                .informarNomeDoProduto("Macbook Pro")
+                .informarValorDoProduto("600000")
+                .informarCoresDoProduto("Preto, Branco")
+                .submeterFormularioDeAdicaoComSucesso()
+                .capturarMensagemApresentada();
+
+        Assertions.assertEquals("Produto adicionado com sucesso", mensagemToast);
+
+    }
+
     @AfterEach
     public void afterEach() {
         if (navegador != null) {
